@@ -1,0 +1,10 @@
+{
+  "name": "escalas-ems-2027",
+  "version": "2.0.0",
+  "description": "Calendário didático e interativo das escalas de folga EMS (A, B, C e D).",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build-singlefile.js"
+  }
+}

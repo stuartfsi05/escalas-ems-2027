@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-my-scale="B">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Calendário didático e interativo das escalas de folga EMS 2027 (A, B, C e D).">
+  <title>Escalas de Folga EMS 2027</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="schedule.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Escalas EMS <span class="year-badge" id="headerYearBadge">2027</span></h1>
+            <p class="brand-subtitle">Calendário de folgas A • B • C • D</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="myScaleTrigger"
+            class="my-scale-btn"
+            aria-label="Editar Minha Escala Atual"
+            title="Clique para alterar sua escala atual"
+          >
+            <span class="my-scale-dot" id="myScaleDot">B</span>
+            <span class="my-scale-text">
+              <span class="my-scale-label">Minha Escala Atual</span>
+              <strong id="myScaleValueText">Escala B</strong>
+            </span>
+            <svg class="edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Navigation Bar -->
+      <div class="control-bar">
+        <div class="control-bar-inner">
+          <div class="segmented-filter" role="group" aria-label="Filtro de visualização de escalas">
+            <button type="button" class="filter-btn active" data-filter="mine" id="filterMineBtn">
+              <span class="filter-dot" id="filterMineDot"></span>
+              <span id="filterMineLabel">Minha (B)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="compare" id="filterCompareBtn">
+              <span id="filterCompareLabel">Comparar</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="all" id="filterAllBtn">
+              Todas
+            </button>
+          </div>
+
+          <nav class="desktop-tabs" aria-label="Modos de visualização">
+            <button type="button" class="tab-btn active" data-view="month">Mês</button>
+            <button type="button" class="tab-btn" data-view="year">Ano <span class="js-year-text">2027</span></button>
+            <button type="button" class="tab-btn" data-view="guide">Guia &amp; Resumo</button>
+          </nav>
+        </div>
+
+        <div class="legend-strip" id="legendStrip" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW: MONTH -->
+      <section id="view-month" class="view-section active" aria-label="Visualização mensal">
+        <div class="month-toolbar">
+          <div class="month-nav-group">
+            <button type="button" id="prevMonthBtn" class="nav-arrow-btn" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <h2 id="currentMonthTitle" class="current-month-title">Janeiro 2027</h2>
+            <button type="button" id="nextMonthBtn" class="nav-arrow-btn" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-right-group">
+            <select id="yearSelect" class="year-select" aria-label="Selecionar ano">
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028</option>
+            </select>
+            <button type="button" id="quickJumpBtn" class="quick-jump-btn">Hoje</button>
+          </div>
+        </div>
+
+        <div class="month-pills" id="monthPills" role="tablist" aria-label="Selecionar mês"></div>
+
+        <div class="month-layout">
+          <div class="calendar-column">
+            <div class="month-summary-card" id="monthSummaryCard"></div>
+
+            <div class="calendar-card" id="calendarTouchArea">
+              <div class="weekday-header" aria-hidden="true">
+                <div class="weekday-cell is-weekend">Dom</div>
+                <div class="weekday-cell">Seg</div>
+                <div class="weekday-cell">Ter</div>
+                <div class="weekday-cell is-wed">Qua</div>
+                <div class="weekday-cell">Qui</div>
+                <div class="weekday-cell">Sex</div>
+                <div class="weekday-cell is-weekend">Sáb</div>
+              </div>
+              <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="currentMonthTitle"></div>
+            </div>
+
+            <p class="swipe-hint">
+              Toque em qualquer dia para ver detalhes completos das escalas. No celular, deslize para trocar de mês.
+            </p>
+          </div>
+
+          <!-- Desktop Sticky Day Inspector -->
+          <aside class="desktop-inspector" id="desktopInspector" aria-label="Detalhes do dia selecionado"></aside>
+        </div>
+      </section>
+
+      <!-- VIEW: YEAR -->
+      <section id="view-year" class="view-section" aria-label="Visão anual de 2027" hidden>
+        <div class="year-header-card" id="yearHeaderCard"></div>
+        <div class="year-grid" id="yearGrid"></div>
+      </section>
+
+      <!-- VIEW: GUIDE & SUMMARY -->
+      <section id="view-guide" class="view-section" aria-label="Guia didático e resumo anual" hidden>
+        <div class="guide-grid" id="guideContent"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Navegação principal">
+      <button type="button" class="bottom-nav-btn active" data-view="month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Mês</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-view="year">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Ano <span class="js-year-text">2027</span></span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-view="guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>Guia &amp; Resumo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Day Inspector Bottom Sheet -->
+  <div class="sheet-backdrop" id="daySheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <span class="sheet-kicker" id="sheetTitle">Detalhes do Dia</span>
+        <button type="button" class="sheet-close-btn" id="closeDaySheetBtn" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="sheet-body" id="mobileSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit "Minha Escala Atual" Modal -->
+  <div class="modal-backdrop" id="scaleModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="scaleModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="scaleModalTitle" class="modal-title">Minha Escala Atual</h2>
+          <p class="modal-subtitle">Escolha sua escala atual na EMS. Todo o calendário e os filtros se adaptam automaticamente.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeScaleModalBtn" aria-label="Fechar seleção">✕</button>
+      </div>
+      <div class="scale-picker-grid" id="scalePickerGrid"></div>
+    </div>
+  </div>
+</body>
+</html>
