@@ -247,3 +247,84 @@ test('generateICS produces valid RFC 5545 calendar with double-off spans and per
   const eventCount = (ics.match(/BEGIN:VEVENT\r\n/g) || []).length;
   assert.equal(eventCount, 66);
 });
+
+test('Dynamic scale color palette always assigns #92E6F7 to myScale and 1 unique color per scale', () => {
+  const expectedPalette = ['#2DC3FA', '#92E6F7', '#D4AAFA', '#F09294'];
+  const wednesdayPairs = EMS.CYCLE_28.filter((scales) => scales.length === 2);
+
+  for (const myScale of EMS.SCALE_ORDER) {
+    const palette = EMS.getScalePalette(myScale);
+    assert.equal(palette[myScale].color, '#92E6F7');
+
+    const colors = EMS.SCALE_ORDER.map((s) => palette[s].color);
+    assert.equal(new Set(colors).size, 4);
+    assert.deepEqual([...colors].sort(), expectedPalette);
+
+    for (const s of EMS.SCALE_ORDER) {
+      assert.equal(palette[s].textOnColor, '#0F172A');
+    }
+
+    for (const [s1, s2] of wednesdayPairs) {
+      const pairColors = [palette[s1].color, palette[s2].color].sort();
+      assert.notDeepEqual(
+        pairColors,
+        ['#2DC3FA', '#92E6F7'],
+        `Wednesday pair ${s1}+${s2} should not combine #92E6F7 and #2DC3FA when myScale=${myScale}`
+      );
+    }
+  }
+
+  assert.deepEqual(EMS.SCALES, EMS.getScalePalette('B'));
+  assert.deepEqual(EMS.getScalePalette('INVALID'), EMS.getScalePalette('B'));
+  assert.deepEqual(EMS.getScalePalette(), EMS.getScalePalette('B'));
+});
+
+test('generateICS handles Jan 1 second-day double off without spilling into Jan 2 (2026 Escala B)', () => {
+  const jan1 = EMS.getScaleDayStatus(2026, 0, 1, 'B');
+  const jan2 = EMS.getScaleDayStatus(2026, 0, 2, 'B');
+  assert.equal(jan1.isOff, true);
+  assert.equal(jan1.kind, 'double');
+  assert.equal(jan1.position, 'second');
+  assert.equal(jan2.isOff, false);
+
+  const ics = EMS.generateICS(2026, 'B');
+  assert.ok(ics.includes('DTSTART;VALUE=DATE:20260101\r\nDTEND;VALUE=DATE:20260102\r\n'));
+  assert.ok(!ics.includes('DTSTART;VALUE=DATE:20260101\r\nDTEND;VALUE=DATE:20260103\r\n'));
+  assert.ok(ics.includes('2º dia (Quarta + Quinta)'));
+});
+
+test('Custom holidays merge cleanly with built-in and other custom holidays without silent override', () => {
+  const opts = {
+    includeSpHortolandia: true,
+    customHolidays: [
+      { id: 'c-tiradentes', dateKey: '2027-04-21', name: 'Folga Coletiva EMS' },
+      { id: 'c-aug1', dateKey: '2027-08-15', name: 'Aniversário da Planta' },
+      { id: 'c-aug2', dateKey: '2027-08-15', name: 'Confraternização Interna' }
+    ]
+  };
+
+  const apr21 = EMS.getHolidayInfo(2027, 3, 21, opts);
+  assert.equal(apr21.type, 'nacional');
+  assert.equal(apr21.hasCustom, true);
+  assert.match(apr21.name, /Tiradentes/);
+  assert.match(apr21.name, /Folga Coletiva EMS/);
+  assert.ok(apr21.mobileShort.length <= 7);
+
+  const aug15 = EMS.getHolidayInfo(2027, 7, 15, opts);
+  assert.equal(aug15.type, 'local');
+  assert.equal(aug15.hasCustom, true);
+  assert.match(aug15.name, /Aniversário da Planta/);
+  assert.match(aug15.name, /Confraternização Interna/);
+});
+
+test('formatMonthShareText and formatDayShareText generate clean WhatsApp-ready summaries', () => {
+  const monthText = EMS.formatMonthShareText(2027, 0, 'B', {});
+  assert.match(monthText, /Escala B \(EMS\) — Janeiro 2027/);
+  assert.match(monthText, /Total: 8 folgas/);
+  assert.match(monthText, /Dupla: Ter 05\/01 \+ Qua 06\/01/);
+
+  const dayText = EMS.formatDayShareText(2027, 0, 1, 'C', {}, { tag: 'ferias', text: 'Viagem' });
+  assert.match(dayText, /01\/01\/2027 — Escala C:/);
+  assert.match(dayText, /Feriado: Confraternização Universal/);
+  assert.match(dayText, /Anotação: FERIAS — Viagem/);
+});

@@ -1,11 +1,11 @@
 {
-  "name": "Escalas de Folga EMS 2027",
+  "name": "Escalas de Folga EMS",
   "short_name": "Escalas EMS",
   "description": "Calendário didático e interativo das escalas A, B, C e D da EMS.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f1f5f9",
-  "theme_color": "#0f172a",
+  "theme_color": "#f1f5f9",
   "lang": "pt-BR",
   "icons": [
     {

@@ -26,15 +26,15 @@ def draw_icon(size: int, output_path: Path) -> None:
         fill=(255, 255, 255, 255),
     )
 
-    # Emerald top header
+    # Ice cyan top header (#92E6F7)
     draw.rounded_rectangle(
         [sc(16), sc(22), sc(112), sc(50)],
         radius=sc(16),
-        fill=(5, 150, 105, 255),
+        fill=(146, 230, 247, 255),
     )
     draw.rectangle(
         [sc(16), sc(38), sc(112), sc(50)],
-        fill=(5, 150, 105, 255),
+        fill=(146, 230, 247, 255),
     )
 
     # Calendar rings
@@ -51,10 +51,10 @@ def draw_icon(size: int, output_path: Path) -> None:
 
     # 4 scale blocks: A, B, C, D
     blocks = [
-        (26, 58, 60, 78, (234, 88, 12, 255), "A"),
-        (68, 58, 102, 78, (5, 150, 105, 255), "B"),
-        (26, 83, 60, 103, (37, 99, 235, 255), "C"),
-        (68, 83, 102, 103, (124, 58, 237, 255), "D"),
+        (26, 58, 60, 78, (240, 146, 148, 255), "A"),
+        (68, 58, 102, 78, (146, 230, 247, 255), "B"),
+        (26, 83, 60, 103, (212, 170, 250, 255), "C"),
+        (68, 83, 102, 103, (45, 195, 250, 255), "D"),
     ]
 
     try:
@@ -64,7 +64,7 @@ def draw_icon(size: int, output_path: Path) -> None:
         title_font = ImageFont.load_default()
         cell_font = ImageFont.load_default()
 
-    draw.text((sc(64), sc(36)), "EMS", fill=(255, 255, 255, 255), font=title_font, anchor="mm")
+    draw.text((sc(64), sc(36)), "EMS", fill=(15, 23, 42, 255), font=title_font, anchor="mm")
 
     for x1, y1, x2, y2, color, letter in blocks:
         draw.rounded_rectangle(
@@ -74,7 +74,7 @@ def draw_icon(size: int, output_path: Path) -> None:
         )
         cx = sc((x1 + x2) / 2.0)
         cy = sc((y1 + y2) / 2.0)
-        draw.text((cx, cy), letter, fill=(255, 255, 255, 255), font=cell_font, anchor="mm")
+        draw.text((cx, cy), letter, fill=(15, 23, 42, 255), font=cell_font, anchor="mm")
 
     img.save(output_path, format="PNG")
 

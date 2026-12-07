@@ -7,7 +7,8 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const OUT_FILE = path.join(DIST_DIR, 'escalas-ems-2027-offline.html');
 
-function buildSingleFile() {
+function buildSingleFile(targetPath) {
+  const outFile = targetPath ? path.resolve(targetPath) : OUT_FILE;
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
   const scheduleJs = fs.readFileSync(path.join(ROOT, 'schedule.js'), 'utf8');
@@ -27,9 +28,9 @@ function buildSingleFile() {
       `<script>\nwindow.addEventListener('DOMContentLoaded', function () {\n${scheduleJs}\n${appJs}\n});\n</script>`
     );
 
-  fs.mkdirSync(DIST_DIR, { recursive: true });
-  fs.writeFileSync(OUT_FILE, bundled, 'utf8');
-  return OUT_FILE;
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, bundled, 'utf8');
+  return outFile;
 }
 
 if (require.main === module) {

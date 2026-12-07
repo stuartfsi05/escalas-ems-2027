@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ems-escalas-v1';
+var CACHE_NAME = 'ems-escalas-v3';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,12 @@ self.addEventListener('install', function (event) {
       return cache.addAll(CORE_ASSETS);
     })
   );
-  self.skipWaiting();
+});
+
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', function (event) {

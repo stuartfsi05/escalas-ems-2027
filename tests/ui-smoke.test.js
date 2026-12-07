@@ -1,8 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
-const { buildSingleFile, OUT_FILE } = require('../scripts/build-singlefile.js');
+const { buildSingleFile } = require('../scripts/build-singlefile.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -24,31 +25,66 @@ test('PWA manifest, service worker, and PNG icons are valid', () => {
   assert.equal(icon512.readUInt32BE(20), 512);
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('ems-escalas-v1'));
+  assert.ok(sw.includes('ems-escalas-v3'));
+  assert.ok(sw.includes('SKIP_WAITING'));
   assert.ok(sw.includes('caches.open'));
 });
 
-test('index.html contains 3-way filter, year selector, apple-touch-icon, and accessible dialogs', () => {
+test('index.html contains 3-way filter, multi-year selector, toast region, update banner, and accessible dialogs', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('rel="apple-touch-icon" href="icon-192.png"'));
   assert.ok(html.includes('id="filterMineBtn"'));
   assert.ok(html.includes('id="filterCompareBtn"'));
   assert.ok(html.includes('id="filterAllBtn"'));
   assert.ok(html.includes('id="yearSelect"'));
+  assert.ok(html.includes('value="2024"'));
+  assert.ok(html.includes('value="2035"'));
+  assert.ok(html.includes('id="toastRegion"'));
+  assert.ok(html.includes('id="pwaUpdateBanner"'));
   assert.ok(html.includes('role="dialog" aria-modal="true"'));
 });
 
-test('Single-file offline build produces self-contained HTML without external asset links', () => {
-  const builtPath = buildSingleFile();
-  assert.equal(builtPath, OUT_FILE);
-  assert.ok(fs.existsSync(builtPath));
+test('Single-file offline build produces self-contained HTML in temp path without mutating dist', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ems-build-test-'));
+  const tmpOut = path.join(tmpDir, 'offline-test.html');
 
-  const content = fs.readFileSync(builtPath, 'utf8');
-  assert.ok(content.includes('<style>'));
-  assert.ok(content.includes('EMSSchedule'));
-  assert.ok(content.includes('data:image/svg+xml;base64,'));
-  assert.ok(!content.includes('href="styles.css"'));
-  assert.ok(!content.includes('src="schedule.js"'));
-  assert.ok(!content.includes('src="app.js"'));
-  assert.ok(!content.includes('href="manifest.json"'));
+  try {
+    const builtPath = buildSingleFile(tmpOut);
+    assert.equal(builtPath, tmpOut);
+    assert.ok(fs.existsSync(builtPath));
+
+    const content = fs.readFileSync(builtPath, 'utf8');
+    assert.ok(content.includes('<style>'));
+    assert.ok(content.includes('EMSSchedule'));
+    assert.ok(content.includes('EMSApp'));
+    assert.ok(content.includes('data:image/svg+xml;base64,'));
+    assert.ok(!content.includes('href="styles.css"'));
+    assert.ok(!content.includes('src="schedule.js"'));
+    assert.ok(!content.includes('src="app.js"'));
+    assert.ok(!content.includes('href="manifest.json"'));
+    assert.ok(content.includes('#92e6f7'));
+    assert.ok(content.includes('#92E6F7'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('styles.css and icon.svg enforce accessibility, print color fidelity, and the 4 custom scale colors', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8').toLowerCase();
+  const svg = fs.readFileSync(path.join(ROOT, 'icon.svg'), 'utf8');
+  const legacyColors = ['#ea580c', '#059669', '#2563eb', '#7c3aed'];
+
+  for (const hex of ['#92e6f7', '#2dc3fa', '#d4aafa', '#f09294']) {
+    assert.ok(css.includes(hex), `styles.css missing ${hex}`);
+    assert.ok(svg.includes(hex.toUpperCase()), `icon.svg missing ${hex.toUpperCase()}`);
+  }
+
+  for (const oldHex of legacyColors) {
+    assert.ok(!css.includes(oldHex), `styles.css still contains legacy color ${oldHex}`);
+    assert.ok(!svg.toLowerCase().includes(oldHex), `icon.svg still contains legacy color ${oldHex}`);
+  }
+
+  assert.ok(css.includes(':focus-visible'));
+  assert.ok(css.includes('prefers-reduced-motion: reduce'));
+  assert.ok(css.includes('print-color-adjust: exact'));
 });

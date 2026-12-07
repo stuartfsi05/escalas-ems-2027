@@ -24,40 +24,33 @@
 
   var SCALE_ORDER = ['A', 'B', 'C', 'D'];
 
-  var SCALES = {
-    A: {
-      id: 'A',
-      name: 'Escala A',
-      color: '#EA580C',
-      colorLight: '#FFEDD5',
-      colorDark: '#9A3412',
-      textOnColor: '#FFFFFF'
-    },
-    B: {
-      id: 'B',
-      name: 'Escala B',
-      color: '#059669',
-      colorLight: '#D1FAE5',
-      colorDark: '#065F46',
-      textOnColor: '#FFFFFF'
-    },
-    C: {
-      id: 'C',
-      name: 'Escala C',
-      color: '#2563EB',
-      colorLight: '#DBEAFE',
-      colorDark: '#1E40AF',
-      textOnColor: '#FFFFFF'
-    },
-    D: {
-      id: 'D',
-      name: 'Escala D',
-      color: '#7C3AED',
-      colorLight: '#EDE9FE',
-      colorDark: '#5B21B6',
-      textOnColor: '#FFFFFF'
+  var SCALE_COLOR_SLOTS = [
+    { color: '#92E6F7', colorLight: '#E6FAFE', colorDark: '#0E5A6D', textOnColor: '#0F172A' },
+    { color: '#D4AAFA', colorLight: '#F6EEFE', colorDark: '#6B21A8', textOnColor: '#0F172A' },
+    { color: '#2DC3FA', colorLight: '#E0F6FE', colorDark: '#075985', textOnColor: '#0F172A' },
+    { color: '#F09294', colorLight: '#FDECEC', colorDark: '#9F1239', textOnColor: '#0F172A' }
+  ];
+
+  function getScalePalette(myScale) {
+    var baseIdx = SCALE_ORDER.indexOf(myScale);
+    if (baseIdx === -1) baseIdx = SCALE_ORDER.indexOf('B');
+    var palette = {};
+    for (var offset = 0; offset < SCALE_ORDER.length; offset += 1) {
+      var scaleId = SCALE_ORDER[(baseIdx + offset) % SCALE_ORDER.length];
+      var slot = SCALE_COLOR_SLOTS[offset];
+      palette[scaleId] = {
+        id: scaleId,
+        name: 'Escala ' + scaleId,
+        color: slot.color,
+        colorLight: slot.colorLight,
+        colorDark: slot.colorDark,
+        textOnColor: slot.textOnColor
+      };
     }
-  };
+    return palette;
+  }
+
+  var SCALES = getScalePalette('B');
 
   var MONTH_NAMES = [
     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -172,23 +165,22 @@
   }
 
   function resolveHolidayEntry(year, dateKey, holidayOptions) {
-    var builtIn = getBuiltInYearHolidaysMap(year);
-    if (builtIn[dateKey]) {
-      return builtIn[dateKey];
-    }
-
     var opts = holidayOptions || {};
-    if (opts.includeSpHortolandia) {
+    var builtIn = getBuiltInYearHolidaysMap(year);
+    var baseEntry = null;
+
+    if (builtIn[dateKey]) {
+      baseEntry = builtIn[dateKey];
+    } else if (opts.includeSpHortolandia) {
       if (dateKey === year + '-05-19') {
-        return {
+        baseEntry = {
           name: 'Aniversário de Hortolândia (SP)',
           shortName: 'Hortolândia',
           mobileShort: 'Hort.',
           type: 'municipal'
         };
-      }
-      if (dateKey === year + '-07-09') {
-        return {
+      } else if (dateKey === year + '-07-09') {
+        baseEntry = {
           name: 'Revolução Constitucionalista (SP)',
           shortName: 'Rev. 1932 SP',
           mobileShort: 'Rev.SP',
@@ -197,24 +189,63 @@
       }
     }
 
+    var customMatches = [];
     if (opts.customHolidays && opts.customHolidays.length) {
       for (var i = 0; i < opts.customHolidays.length; i += 1) {
         var ch = opts.customHolidays[i];
         if (ch && ch.dateKey === dateKey && ch.name) {
           var cleanName = String(ch.name).trim();
           if (!cleanName) continue;
-          return {
-            name: cleanName,
-            shortName: cleanName.length > 14 ? cleanName.slice(0, 13) + '…' : cleanName,
-            mobileShort: cleanName.length > 6 ? cleanName.slice(0, 6) : cleanName,
-            type: 'local',
-            customId: ch.id || dateKey
-          };
+          customMatches.push({
+            id: ch.id || dateKey,
+            name: cleanName
+          });
         }
       }
     }
 
-    return null;
+    if (!baseEntry && !customMatches.length) {
+      return null;
+    }
+
+    if (!baseEntry) {
+      var primary = customMatches[0];
+      var allNames = [];
+      var extraNames = [];
+      for (var j = 0; j < customMatches.length; j += 1) {
+        allNames.push(customMatches[j].name);
+        if (j > 0) extraNames.push(customMatches[j].name);
+      }
+      var baseShort = primary.name.length > 14 ? primary.name.slice(0, 13) + '…' : primary.name;
+      return {
+        name: allNames.join(' + '),
+        shortName: customMatches.length > 1 ? baseShort + ' +' + (customMatches.length - 1) : baseShort,
+        mobileShort: primary.name.length > 6 ? primary.name.slice(0, 6) : primary.name,
+        type: 'local',
+        customId: primary.id,
+        hasCustom: true,
+        extraNames: extraNames
+      };
+    }
+
+    if (!customMatches.length) {
+      return baseEntry;
+    }
+
+    var customNames = [];
+    for (var k = 0; k < customMatches.length; k += 1) {
+      customNames.push(customMatches[k].name);
+    }
+
+    return {
+      name: baseEntry.name + ' + ' + customNames.join(' + '),
+      shortName: baseEntry.shortName + ' +' + customMatches.length,
+      mobileShort: baseEntry.mobileShort,
+      type: baseEntry.type,
+      customId: customMatches[0].id,
+      hasCustom: true,
+      extraNames: customNames
+    };
   }
 
   function getHolidayInfo(year, monthIndex, day, holidayOptions) {
@@ -232,7 +263,9 @@
       shortName: entry.shortName,
       mobileShort: entry.mobileShort,
       type: entry.type,
-      customId: entry.customId || null
+      customId: entry.customId || null,
+      hasCustom: Boolean(entry.hasCustom),
+      extraNames: entry.extraNames ? entry.extraNames.slice() : []
     };
   }
 
@@ -590,10 +623,13 @@
         continue;
       }
 
-      var durationDays = status.kind === 'double' ? 2 : 1;
+      var isPartialYearStartDouble = status.kind === 'double' && status.position === 'second';
+      var durationDays = (status.kind === 'double' && !isPartialYearStartDouble) ? 2 : 1;
       var endInfo = fromEpochDay(e + durationDays);
       var summary = status.kind === 'double'
-        ? 'Folga Dupla EMS (Escala ' + scale + ') - ' + status.patternLabel
+        ? (isPartialYearStartDouble
+          ? 'Folga Dupla EMS (Escala ' + scale + ') - 2º dia (' + status.patternLabel + ')'
+          : 'Folga Dupla EMS (Escala ' + scale + ') - ' + status.patternLabel)
         : 'Folga Individual EMS (Escala ' + scale + ')';
 
       var descParts = ['Escala ' + scale + ' da EMS.'];
@@ -650,9 +686,96 @@
     return lines.join('\r\n') + '\r\n';
   }
 
+  function formatShortDateStr(dateObj) {
+    return pad2(dateObj.day) + '/' + pad2(dateObj.month + 1);
+  }
+
+  /**
+   * Formats a WhatsApp/plain-text monthly summary of off-days for a given scale.
+   */
+  function formatMonthShareText(year, monthIndex, scale, holidayOptions) {
+    var stats = getMonthStats(year, monthIndex);
+    var d = stats.details[scale];
+    var doublePairs = 0;
+    var itemLines = [];
+
+    for (var i = 0; i < d.items.length; i += 1) {
+      var item = d.items[i];
+      if (item.kind === 'double') {
+        doublePairs += 1;
+        var startDow = WEEKDAY_SHORT[fromEpochDay(toEpochDay(item.start.year, item.start.month, item.start.day)).dow];
+        var endDow = WEEKDAY_SHORT[fromEpochDay(toEpochDay(item.end.year, item.end.month, item.end.day)).dow];
+        itemLines.push('• Dupla: ' + startDow + ' ' + formatShortDateStr(item.start) + ' + ' + endDow + ' ' + formatShortDateStr(item.end));
+      } else {
+        var singleDow = WEEKDAY_SHORT[fromEpochDay(toEpochDay(item.start.year, item.start.month, item.start.day)).dow];
+        itemLines.push('• Individual: ' + singleDow + ' ' + formatShortDateStr(item.start));
+      }
+    }
+
+    var lines = [
+      'Escala ' + scale + ' (EMS) — ' + MONTH_NAMES[monthIndex] + ' ' + year,
+      'Total: ' + d.total + ' folgas (' + doublePairs + ' duplas + ' + d.singleDays + ' individuais)',
+      ''
+    ];
+    for (var j = 0; j < itemLines.length; j += 1) {
+      lines.push(itemLines[j]);
+    }
+
+    var holidays = getHolidaysForMonth(year, monthIndex, holidayOptions);
+    var offHolidays = [];
+    for (var hIdx = 0; hIdx < holidays.length; hIdx += 1) {
+      var h = holidays[hIdx];
+      if (h.offScales.indexOf(scale) !== -1) {
+        offHolidays.push('• ' + pad2(h.day) + '/' + pad2(h.month + 1) + ' — ' + h.name);
+      }
+    }
+    if (offHolidays.length > 0) {
+      lines.push('');
+      lines.push('Feriados na sua folga:');
+      for (var k = 0; k < offHolidays.length; k += 1) {
+        lines.push(offHolidays[k]);
+      }
+    }
+
+    return lines.join('\n');
+  }
+
+  /**
+   * Formats a WhatsApp/plain-text single-day summary for a given scale.
+   */
+  function formatDayShareText(year, monthIndex, day, scale, holidayOptions, personalNote) {
+    var dow = fromEpochDay(toEpochDay(year, monthIndex, day)).dow;
+    var status = getScaleDayStatus(year, monthIndex, day, scale);
+    var offScales = getOffScales(year, monthIndex, day);
+    var hInfo = getHolidayInfo(year, monthIndex, day, holidayOptions);
+
+    var statusText = status.isOff
+      ? (status.kind === 'double'
+        ? 'Folga Dupla (' + status.patternLabel + ')'
+        : 'Folga Individual (' + WEEKDAY_NAMES[dow] + ')')
+      : 'Trabalho (' + status.workDayNumber + '/4)';
+
+    var lines = [
+      WEEKDAY_NAMES[dow] + ', ' + pad2(day) + '/' + pad2(monthIndex + 1) + '/' + year + ' — Escala ' + scale + ': ' + statusText,
+      'Folgas do dia (EMS): Escala ' + offScales.join(' e ')
+    ];
+    if (hInfo) {
+      lines.push('Feriado: ' + hInfo.name);
+    }
+    if (personalNote && (personalNote.tag || personalNote.text)) {
+      var noteParts = [];
+      if (personalNote.tag) noteParts.push(String(personalNote.tag).toUpperCase());
+      if (personalNote.text) noteParts.push(String(personalNote.text).trim());
+      lines.push('Anotação: ' + noteParts.join(' — '));
+    }
+    return lines.join('\n');
+  }
+
   return {
     SCALE_ORDER: SCALE_ORDER,
+    SCALE_COLOR_SLOTS: SCALE_COLOR_SLOTS,
     SCALES: SCALES,
+    getScalePalette: getScalePalette,
     MONTH_NAMES: MONTH_NAMES,
     MONTH_SHORT: MONTH_SHORT,
     WEEKDAY_NAMES: WEEKDAY_NAMES,
@@ -675,6 +798,8 @@
     getYearStats: getYearStats,
     getWeekendOffs: getWeekendOffs,
     getCycleWeeks: getCycleWeeks,
-    generateICS: generateICS
+    generateICS: generateICS,
+    formatMonthShareText: formatMonthShareText,
+    formatDayShareText: formatDayShareText
   };
 }));

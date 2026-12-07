@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="Calendário didático e interativo das escalas de folga EMS 2027 (A, B, C e D).">
-  <title>Escalas de Folga EMS 2027</title>
+  <meta name="theme-color" id="themeColorMeta" content="#f1f5f9">
+  <meta name="description" content="Calendário didático e interativo das escalas de folga EMS (A, B, C e D).">
+  <title>Escalas de Folga EMS</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,6 +41,8 @@
             id="myScaleTrigger"
             class="my-scale-btn"
             aria-label="Editar Minha Escala Atual"
+            aria-expanded="false"
+            aria-haspopup="dialog"
             title="Clique para alterar sua escala atual"
           >
             <span class="my-scale-dot" id="myScaleDot">B</span>
@@ -83,14 +85,14 @@
       <div class="control-bar">
         <div class="control-bar-inner">
           <div class="segmented-filter" role="group" aria-label="Filtro de visualização de escalas">
-            <button type="button" class="filter-btn active" data-filter="mine" id="filterMineBtn">
+            <button type="button" class="filter-btn active" data-filter="mine" id="filterMineBtn" aria-pressed="true">
               <span class="filter-dot" id="filterMineDot"></span>
               <span id="filterMineLabel">Minha (B)</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="compare" id="filterCompareBtn">
+            <button type="button" class="filter-btn" data-filter="compare" id="filterCompareBtn" aria-pressed="false">
               <span id="filterCompareLabel">Comparar</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="all" id="filterAllBtn">
+            <button type="button" class="filter-btn" data-filter="all" id="filterAllBtn" aria-pressed="false">
               Todas
             </button>
           </div>
@@ -127,9 +129,18 @@
 
           <div class="toolbar-right-group">
             <select id="yearSelect" class="year-select" aria-label="Selecionar ano">
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
               <option value="2026">2026</option>
               <option value="2027" selected>2027</option>
               <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031</option>
+              <option value="2032">2032</option>
+              <option value="2033">2033</option>
+              <option value="2034">2034</option>
+              <option value="2035">2035</option>
             </select>
             <button type="button" id="quickJumpBtn" class="quick-jump-btn">Hoje</button>
           </div>
@@ -165,7 +176,7 @@
       </section>
 
       <!-- VIEW: YEAR -->
-      <section id="view-year" class="view-section" aria-label="Visão anual de 2027" hidden>
+      <section id="view-year" class="view-section" aria-label="Visão anual" hidden>
         <div class="year-header-card" id="yearHeaderCard"></div>
         <div class="year-grid" id="yearGrid"></div>
       </section>
@@ -229,6 +240,18 @@
         <button type="button" class="modal-close-btn" id="closeScaleModalBtn" aria-label="Fechar seleção">✕</button>
       </div>
       <div class="scale-picker-grid" id="scalePickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notifications -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- PWA Update Banner -->
+  <div class="pwa-update-banner" id="pwaUpdateBanner" role="region" aria-label="Atualização do aplicativo" hidden>
+    <span>Nova versão disponível.</span>
+    <div class="pwa-update-actions">
+      <button type="button" class="btn-primary" id="pwaUpdateReloadBtn">Atualizar</button>
+      <button type="button" class="btn-secondary" id="pwaUpdateDismissBtn">Depois</button>
     </div>
   </div>
 </body>
