@@ -248,19 +248,22 @@ test('generateICS produces valid RFC 5545 calendar with double-off spans and per
   assert.equal(eventCount, 66);
 });
 
-test('Dynamic scale color palette always assigns #92E6F7 to myScale and 1 unique color per scale', () => {
-  const expectedPalette = ['#2DC3FA', '#92E6F7', '#D4AAFA', '#F09294'];
+test('Each scale has 1 permanent unique color (B = #92E6F7) with zero Wednesday cyan collisions', () => {
+  const expectedByScale = {
+    A: '#F09294',
+    B: '#92E6F7',
+    C: '#D4AAFA',
+    D: '#2DC3FA'
+  };
   const wednesdayPairs = EMS.CYCLE_28.filter((scales) => scales.length === 2);
 
-  for (const myScale of EMS.SCALE_ORDER) {
-    const palette = EMS.getScalePalette(myScale);
-    assert.equal(palette[myScale].color, '#92E6F7');
-
+  for (const activeScale of [...EMS.SCALE_ORDER, 'INVALID', undefined]) {
+    const palette = EMS.getScalePalette(activeScale);
     const colors = EMS.SCALE_ORDER.map((s) => palette[s].color);
     assert.equal(new Set(colors).size, 4);
-    assert.deepEqual([...colors].sort(), expectedPalette);
 
     for (const s of EMS.SCALE_ORDER) {
+      assert.equal(palette[s].color, expectedByScale[s]);
       assert.equal(palette[s].textOnColor, '#0F172A');
     }
 
@@ -269,14 +272,12 @@ test('Dynamic scale color palette always assigns #92E6F7 to myScale and 1 unique
       assert.notDeepEqual(
         pairColors,
         ['#2DC3FA', '#92E6F7'],
-        `Wednesday pair ${s1}+${s2} should not combine #92E6F7 and #2DC3FA when myScale=${myScale}`
+        `Wednesday pair ${s1}+${s2} should not combine #92E6F7 and #2DC3FA`
       );
     }
   }
 
   assert.deepEqual(EMS.SCALES, EMS.getScalePalette('B'));
-  assert.deepEqual(EMS.getScalePalette('INVALID'), EMS.getScalePalette('B'));
-  assert.deepEqual(EMS.getScalePalette(), EMS.getScalePalette('B'));
 });
 
 test('generateICS handles Jan 1 second-day double off without spilling into Jan 2 (2026 Escala B)', () => {

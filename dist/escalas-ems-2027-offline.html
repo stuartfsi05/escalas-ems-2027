@@ -26,54 +26,34 @@
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
 
-  --palette-mine: #92e6f7;
-  --palette-mine-soft: #e6fafe;
-  --palette-mine-text: #0e5a6d;
-  --palette-mine-border: #3bc9e6;
+  --scale-a: #f09294;
+  --scale-a-soft: #fdecec;
+  --scale-a-text: #9f1239;
+  --scale-a-border: #e06c70;
 
-  --palette-lavender: #d4aafa;
-  --palette-lavender-soft: #f6eefe;
-  --palette-lavender-text: #6b21a8;
-  --palette-lavender-border: #b87cf5;
+  --scale-b: #92e6f7;
+  --scale-b-soft: #e6fafe;
+  --scale-b-text: #0e5a6d;
+  --scale-b-border: #3bc9e6;
 
-  --palette-sky: #2dc3fa;
-  --palette-sky-soft: #e0f6fe;
-  --palette-sky-text: #075985;
-  --palette-sky-border: #18ace3;
+  --scale-c: #d4aafa;
+  --scale-c-soft: #f6eefe;
+  --scale-c-text: #6b21a8;
+  --scale-c-border: #b87cf5;
 
-  --palette-coral: #f09294;
-  --palette-coral-soft: #fdecec;
-  --palette-coral-text: #9f1239;
-  --palette-coral-border: #e06c70;
+  --scale-d: #2dc3fa;
+  --scale-d-soft: #e0f6fe;
+  --scale-d-text: #075985;
+  --scale-d-border: #18ace3;
 
   --on-scale-color: #0f172a;
   --on-scale-tag-bg: rgba(15, 23, 42, 0.13);
   --on-scale-holiday-star: #92400e;
 
-  --scale-a: var(--palette-coral);
-  --scale-a-soft: var(--palette-coral-soft);
-  --scale-a-text: var(--palette-coral-text);
-  --scale-a-border: var(--palette-coral-border);
-
-  --scale-b: var(--palette-mine);
-  --scale-b-soft: var(--palette-mine-soft);
-  --scale-b-text: var(--palette-mine-text);
-  --scale-b-border: var(--palette-mine-border);
-
-  --scale-c: var(--palette-lavender);
-  --scale-c-soft: var(--palette-lavender-soft);
-  --scale-c-text: var(--palette-lavender-text);
-  --scale-c-border: var(--palette-lavender-border);
-
-  --scale-d: var(--palette-sky);
-  --scale-d-soft: var(--palette-sky-soft);
-  --scale-d-text: var(--palette-sky-text);
-  --scale-d-border: var(--palette-sky-border);
-
-  --my-accent: var(--palette-mine);
-  --my-soft: var(--palette-mine-soft);
-  --my-text: var(--palette-mine-text);
-  --my-border: var(--palette-mine-border);
+  --my-accent: var(--scale-b);
+  --my-soft: var(--scale-b-soft);
+  --my-text: var(--scale-b-text);
+  --my-border: var(--scale-b-border);
 
   --holiday: #b45309;
   --holiday-accent: #f59e0b;
@@ -102,21 +82,21 @@ html[data-theme="dark"] {
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
 
-  --palette-mine-soft: rgba(146, 230, 247, 0.16);
-  --palette-mine-text: #92e6f7;
-  --palette-mine-border: #92e6f7;
+  --scale-a-soft: rgba(240, 146, 148, 0.18);
+  --scale-a-text: #f7b9ba;
+  --scale-a-border: #f09294;
 
-  --palette-lavender-soft: rgba(212, 170, 250, 0.18);
-  --palette-lavender-text: #e4cafd;
-  --palette-lavender-border: #d4aafa;
+  --scale-b-soft: rgba(146, 230, 247, 0.16);
+  --scale-b-text: #92e6f7;
+  --scale-b-border: #92e6f7;
 
-  --palette-sky-soft: rgba(45, 195, 250, 0.18);
-  --palette-sky-text: #7dd8fc;
-  --palette-sky-border: #2dc3fa;
+  --scale-c-soft: rgba(212, 170, 250, 0.18);
+  --scale-c-text: #e4cafd;
+  --scale-c-border: #d4aafa;
 
-  --palette-coral-soft: rgba(240, 146, 148, 0.18);
-  --palette-coral-text: #f7b9ba;
-  --palette-coral-border: #f09294;
+  --scale-d-soft: rgba(45, 195, 250, 0.18);
+  --scale-d-text: #7dd8fc;
+  --scale-d-border: #2dc3fa;
 
   --holiday: #fbbf24;
   --holiday-accent: #f59e0b;
@@ -127,108 +107,28 @@ html[data-theme="dark"] {
 }
 
 html[data-my-scale="A"] {
-  --scale-a: var(--palette-mine);
-  --scale-a-soft: var(--palette-mine-soft);
-  --scale-a-text: var(--palette-mine-text);
-  --scale-a-border: var(--palette-mine-border);
-
-  --scale-b: var(--palette-lavender);
-  --scale-b-soft: var(--palette-lavender-soft);
-  --scale-b-text: var(--palette-lavender-text);
-  --scale-b-border: var(--palette-lavender-border);
-
-  --scale-c: var(--palette-sky);
-  --scale-c-soft: var(--palette-sky-soft);
-  --scale-c-text: var(--palette-sky-text);
-  --scale-c-border: var(--palette-sky-border);
-
-  --scale-d: var(--palette-coral);
-  --scale-d-soft: var(--palette-coral-soft);
-  --scale-d-text: var(--palette-coral-text);
-  --scale-d-border: var(--palette-coral-border);
-
-  --my-accent: var(--palette-mine);
-  --my-soft: var(--palette-mine-soft);
-  --my-text: var(--palette-mine-text);
-  --my-border: var(--palette-mine-border);
+  --my-accent: var(--scale-a);
+  --my-soft: var(--scale-a-soft);
+  --my-text: var(--scale-a-text);
+  --my-border: var(--scale-a-border);
 }
 html[data-my-scale="B"] {
-  --scale-a: var(--palette-coral);
-  --scale-a-soft: var(--palette-coral-soft);
-  --scale-a-text: var(--palette-coral-text);
-  --scale-a-border: var(--palette-coral-border);
-
-  --scale-b: var(--palette-mine);
-  --scale-b-soft: var(--palette-mine-soft);
-  --scale-b-text: var(--palette-mine-text);
-  --scale-b-border: var(--palette-mine-border);
-
-  --scale-c: var(--palette-lavender);
-  --scale-c-soft: var(--palette-lavender-soft);
-  --scale-c-text: var(--palette-lavender-text);
-  --scale-c-border: var(--palette-lavender-border);
-
-  --scale-d: var(--palette-sky);
-  --scale-d-soft: var(--palette-sky-soft);
-  --scale-d-text: var(--palette-sky-text);
-  --scale-d-border: var(--palette-sky-border);
-
-  --my-accent: var(--palette-mine);
-  --my-soft: var(--palette-mine-soft);
-  --my-text: var(--palette-mine-text);
-  --my-border: var(--palette-mine-border);
+  --my-accent: var(--scale-b);
+  --my-soft: var(--scale-b-soft);
+  --my-text: var(--scale-b-text);
+  --my-border: var(--scale-b-border);
 }
 html[data-my-scale="C"] {
-  --scale-a: var(--palette-sky);
-  --scale-a-soft: var(--palette-sky-soft);
-  --scale-a-text: var(--palette-sky-text);
-  --scale-a-border: var(--palette-sky-border);
-
-  --scale-b: var(--palette-coral);
-  --scale-b-soft: var(--palette-coral-soft);
-  --scale-b-text: var(--palette-coral-text);
-  --scale-b-border: var(--palette-coral-border);
-
-  --scale-c: var(--palette-mine);
-  --scale-c-soft: var(--palette-mine-soft);
-  --scale-c-text: var(--palette-mine-text);
-  --scale-c-border: var(--palette-mine-border);
-
-  --scale-d: var(--palette-lavender);
-  --scale-d-soft: var(--palette-lavender-soft);
-  --scale-d-text: var(--palette-lavender-text);
-  --scale-d-border: var(--palette-lavender-border);
-
-  --my-accent: var(--palette-mine);
-  --my-soft: var(--palette-mine-soft);
-  --my-text: var(--palette-mine-text);
-  --my-border: var(--palette-mine-border);
+  --my-accent: var(--scale-c);
+  --my-soft: var(--scale-c-soft);
+  --my-text: var(--scale-c-text);
+  --my-border: var(--scale-c-border);
 }
 html[data-my-scale="D"] {
-  --scale-a: var(--palette-lavender);
-  --scale-a-soft: var(--palette-lavender-soft);
-  --scale-a-text: var(--palette-lavender-text);
-  --scale-a-border: var(--palette-lavender-border);
-
-  --scale-b: var(--palette-sky);
-  --scale-b-soft: var(--palette-sky-soft);
-  --scale-b-text: var(--palette-sky-text);
-  --scale-b-border: var(--palette-sky-border);
-
-  --scale-c: var(--palette-coral);
-  --scale-c-soft: var(--palette-coral-soft);
-  --scale-c-text: var(--palette-coral-text);
-  --scale-c-border: var(--palette-coral-border);
-
-  --scale-d: var(--palette-mine);
-  --scale-d-soft: var(--palette-mine-soft);
-  --scale-d-text: var(--palette-mine-text);
-  --scale-d-border: var(--palette-mine-border);
-
-  --my-accent: var(--palette-mine);
-  --my-soft: var(--palette-mine-soft);
-  --my-text: var(--palette-mine-text);
-  --my-border: var(--palette-mine-border);
+  --my-accent: var(--scale-d);
+  --my-soft: var(--scale-d-soft);
+  --my-text: var(--scale-d-text);
+  --my-border: var(--scale-d-border);
 }
 
 *, *::before, *::after {
@@ -1427,19 +1327,158 @@ html[data-theme="dark"] .scale-chip-dot {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px;
-  margin-bottom: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.year-header-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
 }
 
+.year-header-text {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.year-nav-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.year-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.year-nav-inline .year-select {
+  min-height: 36px;
+  padding: 5px 8px;
+}
+
+.year-scale-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.year-scale-switcher-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-subtle);
+  margin-right: 2px;
+}
+
+.year-scale-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-height: 32px;
+  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.year-scale-btn:hover {
+  transform: translateY(-1px);
+}
+
+.year-scale-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.year-scale-dot.is-A { background: var(--scale-a); }
+.year-scale-dot.is-B { background: var(--scale-b); }
+.year-scale-dot.is-C { background: var(--scale-c); }
+.year-scale-dot.is-D { background: var(--scale-d); }
+
+.year-scale-btn.is-active.is-scale-A {
+  background: var(--scale-a);
+  border-color: var(--scale-a-border);
+  color: var(--on-scale-color);
+}
+.year-scale-btn.is-active.is-scale-B {
+  background: var(--scale-b);
+  border-color: var(--scale-b-border);
+  color: var(--on-scale-color);
+}
+.year-scale-btn.is-active.is-scale-C {
+  background: var(--scale-c);
+  border-color: var(--scale-c-border);
+  color: var(--on-scale-color);
+}
+.year-scale-btn.is-active.is-scale-D {
+  background: var(--scale-d);
+  border-color: var(--scale-d-border);
+  color: var(--on-scale-color);
+}
+
+.year-scale-btn.is-active .year-scale-dot {
+  background: var(--on-scale-color);
+  border-color: transparent;
+}
+
+.year-density-group {
+  display: inline-flex;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.year-density-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-height: 30px;
+}
+
+.year-density-btn.is-active {
+  background: var(--my-accent);
+  color: var(--on-scale-color);
+}
+
 .year-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.year-grid.is-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 359px) {
+  .year-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .year-grid.is-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .mini-month-card {
@@ -1447,7 +1486,7 @@ html[data-theme="dark"] .scale-chip-dot {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 8px 6px;
   box-shadow: var(--shadow-sm);
   text-align: left;
   display: flex;
@@ -1464,22 +1503,43 @@ html[data-theme="dark"] .scale-chip-dot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 4px;
+  margin-bottom: 6px;
 }
 
 .mini-month-name {
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-short,
+.mc-short {
+  display: none;
+}
+
+.mm-full,
+.mc-full {
+  display: inline;
 }
 
 .mini-month-count {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: var(--my-soft);
   color: var(--my-text);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+.mini-month-count.is-scale-A { background: var(--scale-a-soft); color: var(--scale-a-text); }
+.mini-month-count.is-scale-B { background: var(--scale-b-soft); color: var(--scale-b-text); }
+.mini-month-count.is-scale-C { background: var(--scale-c-soft); color: var(--scale-c-text); }
+.mini-month-count.is-scale-D { background: var(--scale-d-soft); color: var(--scale-d-text); }
 
 .mini-weekdays, .mini-days-grid {
   display: grid;
@@ -1489,16 +1549,16 @@ html[data-theme="dark"] .scale-chip-dot {
 }
 
 .mini-weekdays span {
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   font-weight: 800;
   color: var(--text-subtle);
-  padding-bottom: 3px;
+  padding-bottom: 2px;
 }
 
 .mini-day {
   aspect-ratio: 1 / 1;
-  border-radius: 6px;
-  font-size: 0.68rem;
+  border-radius: 5px;
+  font-size: 0.6rem;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -1509,11 +1569,80 @@ html[data-theme="dark"] .scale-chip-dot {
 }
 
 .mini-day-letter {
-  font-size: 0.5rem;
+  font-size: 0.44rem;
   font-weight: 900;
   opacity: 0.95;
   margin-top: 1px;
   letter-spacing: -0.02em;
+}
+
+.mini-day.is-mini-dimmed {
+  opacity: 0.16;
+}
+
+.year-grid.is-compact .mini-month-holidays {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .year-grid.is-compact .mini-month-card {
+    padding: 6px 4px;
+    border-radius: 10px;
+  }
+
+  .year-grid.is-compact .mini-month-head {
+    margin-bottom: 4px;
+    gap: 2px;
+  }
+
+  .year-grid.is-compact .mini-month-name {
+    font-size: 0.72rem;
+  }
+
+  .year-grid.is-compact .mm-short,
+  .year-grid.is-compact .mc-short {
+    display: inline;
+  }
+
+  .year-grid.is-compact .mm-full,
+  .year-grid.is-compact .mc-full {
+    display: none;
+  }
+
+  .year-grid.is-compact .mini-month-count {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+  }
+
+  .year-grid.is-compact .mini-weekdays,
+  .year-grid.is-compact .mini-days-grid {
+    gap: 1.5px;
+  }
+
+  .year-grid.is-compact .mini-weekdays span {
+    font-size: 0.5rem;
+    padding-bottom: 1px;
+  }
+
+  .year-grid.is-compact .mini-day {
+    border-radius: 3px;
+    font-size: 0.54rem;
+  }
+
+  .year-grid.is-compact .mini-day-letter {
+    display: none;
+  }
+
+  .year-grid.is-compact .mini-day.is-mini-holiday {
+    box-shadow: inset 0 0 0 1.5px var(--holiday-border);
+  }
+
+  .year-grid.is-compact .mini-day.is-mini-holiday::after {
+    width: 3.5px;
+    height: 3.5px;
+    top: 1px;
+    right: 1px;
+  }
 }
 
 .year-controls-row {
@@ -2437,7 +2566,44 @@ html[data-theme="dark"] .scale-chip-dot {
   }
 
   .year-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .year-grid.is-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mini-month-card {
+    padding: 12px;
+  }
+
+  .mini-month-head {
+    margin-bottom: 8px;
+  }
+
+  .mini-month-name {
+    font-size: 0.95rem;
+  }
+
+  .mini-month-count {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+
+  .mini-weekdays span {
+    font-size: 0.65rem;
+    padding-bottom: 3px;
+  }
+
+  .mini-day {
+    border-radius: 6px;
+    font-size: 0.68rem;
+  }
+
+  .mini-day-letter {
+    font-size: 0.5rem;
   }
 
   .pattern-cards {
@@ -2507,7 +2673,24 @@ html[data-theme="dark"] .scale-chip-dot {
   }
 
   .year-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .year-grid.is-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .year-grid.is-compact .mini-month-card {
+    padding: 9px 8px;
+  }
+
+  .year-grid.is-compact .mini-month-name {
+    font-size: 0.84rem;
+  }
+
+  .year-grid.is-compact .mini-day {
+    font-size: 0.64rem;
   }
 
   .guide-grid {
@@ -2618,33 +2801,64 @@ window.addEventListener('DOMContentLoaded', function () {
 
   var SCALE_ORDER = ['A', 'B', 'C', 'D'];
 
+  var SCALES = {
+    A: {
+      id: 'A',
+      name: 'Escala A',
+      color: '#F09294',
+      colorLight: '#FDECEC',
+      colorDark: '#9F1239',
+      textOnColor: '#0F172A'
+    },
+    B: {
+      id: 'B',
+      name: 'Escala B',
+      color: '#92E6F7',
+      colorLight: '#E6FAFE',
+      colorDark: '#0E5A6D',
+      textOnColor: '#0F172A'
+    },
+    C: {
+      id: 'C',
+      name: 'Escala C',
+      color: '#D4AAFA',
+      colorLight: '#F6EEFE',
+      colorDark: '#6B21A8',
+      textOnColor: '#0F172A'
+    },
+    D: {
+      id: 'D',
+      name: 'Escala D',
+      color: '#2DC3FA',
+      colorLight: '#E0F6FE',
+      colorDark: '#075985',
+      textOnColor: '#0F172A'
+    }
+  };
+
   var SCALE_COLOR_SLOTS = [
-    { color: '#92E6F7', colorLight: '#E6FAFE', colorDark: '#0E5A6D', textOnColor: '#0F172A' },
-    { color: '#D4AAFA', colorLight: '#F6EEFE', colorDark: '#6B21A8', textOnColor: '#0F172A' },
-    { color: '#2DC3FA', colorLight: '#E0F6FE', colorDark: '#075985', textOnColor: '#0F172A' },
-    { color: '#F09294', colorLight: '#FDECEC', colorDark: '#9F1239', textOnColor: '#0F172A' }
+    SCALES.B,
+    SCALES.C,
+    SCALES.D,
+    SCALES.A
   ];
 
-  function getScalePalette(myScale) {
-    var baseIdx = SCALE_ORDER.indexOf(myScale);
-    if (baseIdx === -1) baseIdx = SCALE_ORDER.indexOf('B');
+  function getScalePalette() {
     var palette = {};
-    for (var offset = 0; offset < SCALE_ORDER.length; offset += 1) {
-      var scaleId = SCALE_ORDER[(baseIdx + offset) % SCALE_ORDER.length];
-      var slot = SCALE_COLOR_SLOTS[offset];
+    for (var i = 0; i < SCALE_ORDER.length; i += 1) {
+      var scaleId = SCALE_ORDER[i];
+      var src = SCALES[scaleId];
       palette[scaleId] = {
-        id: scaleId,
-        name: 'Escala ' + scaleId,
-        color: slot.color,
-        colorLight: slot.colorLight,
-        colorDark: slot.colorDark,
-        textOnColor: slot.textOnColor
+        id: src.id,
+        name: src.name,
+        color: src.color,
+        colorLight: src.colorLight,
+        colorDark: src.colorDark,
+        textOnColor: src.textOnColor
       };
     }
     return palette;
   }
-
-  var SCALES = getScalePalette('B');
 
   var MONTH_NAMES = [
     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -3419,6 +3633,7 @@ window.addEventListener('DOMContentLoaded', function () {
     viewFilter: 'ems_viewFilter',
     theme: 'ems_theme',
     showYearLetters: 'ems_showYearLetters',
+    yearDensity: 'ems_yearDensity',
     spHortolandia: 'ems_spHortolandia',
     customHolidays: 'ems_customHolidays',
     personalNotes: 'ems_personalNotes'
@@ -3578,6 +3793,7 @@ window.addEventListener('DOMContentLoaded', function () {
         compareScale: stateObj.compareScale,
         theme: stateObj.theme,
         showYearLetters: Boolean(stateObj.showYearLetters),
+        yearDensity: stateObj.yearDensity === 'detailed' ? 'detailed' : 'compact',
         includeSpHortolandia: Boolean(stateObj.includeSpHortolandia),
         customHolidays: sanitizeCustomHolidaysList(stateObj.customHolidays),
         personalNotes: sanitizePersonalNotesMap(stateObj.personalNotes)
@@ -3602,6 +3818,7 @@ window.addEventListener('DOMContentLoaded', function () {
       compareScale: compareScale,
       theme: theme,
       showYearLetters: d.showYearLetters !== false,
+      yearDensity: d.yearDensity === 'detailed' ? 'detailed' : 'compact',
       includeSpHortolandia: Boolean(d.includeSpHortolandia),
       customHolidays: sanitizeCustomHolidaysList(d.customHolidays),
       personalNotes: sanitizePersonalNotesMap(d.personalNotes)
@@ -3661,6 +3878,10 @@ window.addEventListener('DOMContentLoaded', function () {
     }
 
     var savedShowLetters = readMigratedStorage(storage, 'showYearLetters', 'true') !== 'false';
+    var savedYearDensity = readMigratedStorage(storage, 'yearDensity', 'compact');
+    if (savedYearDensity !== 'compact' && savedYearDensity !== 'detailed') {
+      savedYearDensity = 'compact';
+    }
     var savedSpHortolandia = readMigratedStorage(storage, 'spHortolandia', 'false') === 'true';
     var savedCustomHolidays = sanitizeCustomHolidaysList(
       safeJsonParse(readMigratedStorage(storage, 'customHolidays', '[]'), [])
@@ -3675,6 +3896,8 @@ window.addEventListener('DOMContentLoaded', function () {
       viewFilter: savedFilter,
       theme: getPreferredTheme(),
       showYearLetters: savedShowLetters,
+      yearDensity: savedYearDensity,
+      yearPreviewScale: savedScale,
       includeSpHortolandia: savedSpHortolandia,
       customHolidays: savedCustomHolidays,
       personalNotes: savedPersonalNotes,
@@ -4415,35 +4638,75 @@ window.addEventListener('DOMContentLoaded', function () {
 
     function renderYearView() {
       var activeScales = getActiveScales();
+      var activeYearScale = state.viewFilter === 'mine' ? state.yearPreviewScale : state.myScale;
       var yearStats = EMS.getYearStats(state.currentYear);
-      var myTotal = yearStats.totals[state.myScale];
+      var activeTotal = yearStats.totals[activeYearScale];
       var hOpts = getHolidayOptions();
       var allHolidays = EMS.getHolidaysForYear(state.currentYear, hOpts);
+      var isCompact = state.yearDensity === 'compact';
 
-      var titleText = 'Visão Anual ' + state.currentYear + ' • Escala ' + state.myScale;
+      els.yearGrid.classList.toggle('is-compact', isCompact);
+
+      var titleText = 'Visão Anual ' + state.currentYear + ' • Escala ' + activeYearScale;
       var subText = 'Semana sempre de Domingo a Sábado. ' + allHolidays.length + ' feriados/facultativos destacados com borda dourada.';
-      var countText = myTotal + ' folgas em ' + state.currentYear;
+      var countText = activeTotal + ' folgas em ' + state.currentYear;
 
       if (state.viewFilter === 'compare') {
         titleText = 'Visão Anual ' + state.currentYear + ' • ' + state.myScale + ' vs ' + state.compareScale;
         subText = 'Compare suas folgas (' + state.myScale + ') com a Escala ' + state.compareScale + ' em todo o ano.';
-        countText = state.myScale + ': ' + myTotal + ' • ' + state.compareScale + ': ' + yearStats.totals[state.compareScale];
+        countText = state.myScale + ': ' + activeTotal + ' • ' + state.compareScale + ': ' + yearStats.totals[state.compareScale];
       } else if (state.viewFilter === 'all') {
         titleText = 'Visão Anual ' + state.currentYear + ' • Todas as Escalas';
         subText = 'Quartas-feiras mostram as duas escalas divididas em diagonal; feriados têm borda dourada.';
         countText = 'Total geral: ' + yearStats.grandTotal + ' folgas';
       }
 
+      var yearOptionsHtml = '';
+      for (var yOpt = MIN_YEAR; yOpt <= MAX_YEAR; yOpt += 1) {
+        yearOptionsHtml += '<option value="' + yOpt + '"' + (yOpt === state.currentYear ? ' selected' : '') + '>' + yOpt + '</option>';
+      }
+
+      var scaleSwitcherHtml = '';
+      if (state.viewFilter === 'mine') {
+        scaleSwitcherHtml = '<div class="year-scale-switcher" role="group" aria-label="Selecionar escala na visão anual"><span class="year-scale-switcher-label">Escala:</span>';
+        for (var si = 0; si < EMS.SCALE_ORDER.length; si += 1) {
+          var scId = EMS.SCALE_ORDER[si];
+          var isSel = scId === activeYearScale;
+          var mineStar = scId === state.myScale ? ' ★' : '';
+          scaleSwitcherHtml +=
+            '<button type="button" class="year-scale-btn is-scale-' + scId + (isSel ? ' is-active' : '') + '"' +
+            ' data-year-scale="' + scId + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+              '<span class="year-scale-dot is-' + scId + '"></span>' +
+              'Escala ' + scId + mineStar +
+            '</button>';
+        }
+        scaleSwitcherHtml += '</div>';
+      }
+
+      var totalPillClass = 'mini-month-count' + (state.viewFilter === 'mine' ? ' is-scale-' + activeYearScale : '');
+
       els.yearHeaderCard.innerHTML =
-        '<div>' +
-          '<h2 style="margin:0 0 4px;font-size:1.1rem;">' + titleText + '</h2>' +
-          '<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">' + subText + '</p>' +
+        '<div class="year-header-top">' +
+          '<div class="year-header-text">' +
+            '<h2 style="margin:0 0 4px;font-size:1.1rem;">' + titleText + '</h2>' +
+            '<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">' + subText + '</p>' +
+          '</div>' +
+          '<div class="year-nav-inline">' +
+            '<button type="button" class="nav-arrow-btn year-nav-btn" data-year-step="-1" aria-label="Ano anterior"' + (state.currentYear <= MIN_YEAR ? ' disabled' : '') + '>‹</button>' +
+            '<select id="yearViewSelect" class="year-select" aria-label="Selecionar ano na visão anual">' + yearOptionsHtml + '</select>' +
+            '<button type="button" class="nav-arrow-btn year-nav-btn" data-year-step="1" aria-label="Próximo ano"' + (state.currentYear >= MAX_YEAR ? ' disabled' : '') + '>›</button>' +
+          '</div>' +
         '</div>' +
+        scaleSwitcherHtml +
         '<div class="year-controls-row">' +
+          '<div class="year-density-group" role="group" aria-label="Modo da visão anual">' +
+            '<button type="button" class="year-density-btn' + (isCompact ? ' is-active' : '') + '" data-year-density="compact" aria-pressed="' + (isCompact ? 'true' : 'false') + '">Ano completo</button>' +
+            '<button type="button" class="year-density-btn' + (!isCompact ? ' is-active' : '') + '" data-year-density="detailed" aria-pressed="' + (!isCompact ? 'true' : 'false') + '">Detalhado</button>' +
+          '</div>' +
           '<button type="button" id="toggleYearLettersBtn" class="toggle-pill-btn' + (state.showYearLetters ? ' is-on' : '') + '" aria-pressed="' + (state.showYearLetters ? 'true' : 'false') + '">' +
             (state.showYearLetters ? '✓ Letras visíveis' : 'Mostrar letras') +
           '</button>' +
-          '<span class="mini-month-count" style="font-size:0.84rem;padding:6px 12px;">' + countText + '</span>' +
+          '<span class="' + totalPillClass + '" style="font-size:0.84rem;padding:6px 12px;">' + countText + '</span>' +
         '</div>';
 
       var gridHtml = '';
@@ -4451,10 +4714,15 @@ window.addEventListener('DOMContentLoaded', function () {
         var daysInMonth = new Date(Date.UTC(state.currentYear, m + 1, 0)).getUTCDate();
         var firstDow = EMS.fromEpochDay(EMS.toEpochDay(state.currentYear, m, 1)).dow;
         var countLabel = state.viewFilter === 'mine'
-          ? yearStats.months[m].counts[state.myScale] + ' folgas'
+          ? yearStats.months[m].counts[activeYearScale] + ' folgas'
           : (state.viewFilter === 'compare'
             ? state.myScale + ': ' + yearStats.months[m].counts[state.myScale] + ' | ' + state.compareScale + ': ' + yearStats.months[m].counts[state.compareScale]
             : yearStats.months[m].total + ' folgas');
+        var shortCountLabel = state.viewFilter === 'mine'
+          ? String(yearStats.months[m].counts[activeYearScale])
+          : (state.viewFilter === 'compare'
+            ? yearStats.months[m].counts[state.myScale] + '|' + yearStats.months[m].counts[state.compareScale]
+            : String(yearStats.months[m].total));
         var monthHolidays = EMS.getHolidaysForMonth(state.currentYear, m, hOpts);
 
         var daysHtml = '';
@@ -4470,10 +4738,10 @@ window.addEventListener('DOMContentLoaded', function () {
           var letterHtml = '';
 
           if (state.viewFilter === 'mine') {
-            if (off.indexOf(state.myScale) !== -1) {
-              cls.push('is-mine-off');
+            if (off.indexOf(activeYearScale) !== -1) {
+              cls.push('is-all-' + activeYearScale);
               if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + state.myScale + '</span>';
+                letterHtml = '<span class="mini-day-letter">' + activeYearScale + '</span>';
               }
             }
           } else if (state.viewFilter === 'compare') {
@@ -4499,18 +4767,38 @@ window.addEventListener('DOMContentLoaded', function () {
               }
             }
           } else {
-            if (off.length === 1) {
-              cls.push('is-all-' + off[0]);
-              if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + off[0] + '</span>';
+            var focused = state.focusedScaleInAll;
+            if (focused !== null) {
+              if (off.indexOf(focused) !== -1) {
+                cls.push('is-all-' + focused);
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + focused + '</span>';
+                }
+              } else {
+                if (off.length === 1) {
+                  cls.push('is-all-' + off[0]);
+                } else if (off.length === 2) {
+                  cls.push('is-all-split');
+                  var dc1 = activeScales[off[0]].color;
+                  var dc2 = activeScales[off[1]].color;
+                  styleAttr = ' style="background:linear-gradient(135deg,' + dc1 + ' 50%,' + dc2 + ' 50%);"';
+                }
+                cls.push('is-mini-dimmed');
               }
-            } else if (off.length === 2) {
-              cls.push('is-all-split');
-              var c1 = activeScales[off[0]].color;
-              var c2 = activeScales[off[1]].color;
-              styleAttr = ' style="background:linear-gradient(135deg,' + c1 + ' 50%,' + c2 + ' 50%);"';
-              if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + off[0] + off[1] + '</span>';
+            } else {
+              if (off.length === 1) {
+                cls.push('is-all-' + off[0]);
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + off[0] + '</span>';
+                }
+              } else if (off.length === 2) {
+                cls.push('is-all-split');
+                var c1 = activeScales[off[0]].color;
+                var c2 = activeScales[off[1]].color;
+                styleAttr = ' style="background:linear-gradient(135deg,' + c1 + ' 50%,' + c2 + ' 50%);"';
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + off[0] + off[1] + '</span>';
+                }
               }
             }
           }
@@ -4543,11 +4831,13 @@ window.addEventListener('DOMContentLoaded', function () {
           miniHolidaysHtml += '</div>';
         }
 
+        var monthCountClass = 'mini-month-count' + (state.viewFilter === 'mine' ? ' is-scale-' + activeYearScale : '');
+
         gridHtml +=
           '<button type="button" class="mini-month-card" data-open-month="' + m + '">' +
             '<div class="mini-month-head">' +
-              '<span class="mini-month-name">' + EMS.MONTH_NAMES[m] + '</span>' +
-              '<span class="mini-month-count">' + countLabel + '</span>' +
+              '<span class="mini-month-name"><span class="mm-full">' + EMS.MONTH_NAMES[m] + '</span><span class="mm-short">' + EMS.MONTH_SHORT[m] + '</span></span>' +
+              '<span class="' + monthCountClass + '"><span class="mc-full">' + countLabel + '</span><span class="mc-short">' + shortCountLabel + '</span></span>' +
             '</div>' +
             '<div class="mini-weekdays">' +
               '<span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>' +
@@ -4969,6 +5259,7 @@ window.addEventListener('DOMContentLoaded', function () {
     function setMyScale(newScale) {
       if (EMS.SCALE_ORDER.indexOf(newScale) === -1) return;
       state.myScale = newScale;
+      state.yearPreviewScale = newScale;
       writeStorage(storage, 'myScale', newScale);
       if (state.compareScale === newScale) {
         state.compareScale = pickOtherScale(newScale);
@@ -5066,6 +5357,7 @@ window.addEventListener('DOMContentLoaded', function () {
       writeStorage(storage, 'compareScale', state.compareScale);
       writeStorage(storage, 'theme', state.theme);
       writeStorage(storage, 'showYearLetters', String(state.showYearLetters));
+      writeStorage(storage, 'yearDensity', state.yearDensity);
       writeStorage(storage, 'spHortolandia', String(state.includeSpHortolandia));
       writeStorage(storage, 'customHolidays', JSON.stringify(state.customHolidays));
       writeStorage(storage, 'personalNotes', JSON.stringify(state.personalNotes));
@@ -5127,6 +5419,9 @@ window.addEventListener('DOMContentLoaded', function () {
         state.focusedScaleInAll = state.focusedScaleInAll === sc ? null : sc;
         renderLegend();
         renderCalendarGrid();
+        if (state.activeView === 'year') {
+          renderYearView();
+        }
       });
 
       els.yearSelect.addEventListener('change', function () {
@@ -5136,11 +5431,53 @@ window.addEventListener('DOMContentLoaded', function () {
         }
       });
 
+      els.yearHeaderCard.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'yearViewSelect') {
+          var pickedYear = parseInt(e.target.value, 10);
+          if (!isNaN(pickedYear)) {
+            setYearAndMonth(pickedYear, state.currentMonth, true);
+          }
+        }
+      });
+
       doc.addEventListener('click', function (e) {
         if (e.target && e.target.id === 'toggleYearLettersBtn') {
           state.showYearLetters = !state.showYearLetters;
           writeStorage(storage, 'showYearLetters', String(state.showYearLetters));
           renderYearView();
+          return;
+        }
+
+        var yearScaleBtn = e.target.closest('[data-year-scale]');
+        if (yearScaleBtn) {
+          var pickedScale = yearScaleBtn.getAttribute('data-year-scale');
+          if (EMS.SCALE_ORDER.indexOf(pickedScale) !== -1) {
+            state.yearPreviewScale = pickedScale;
+            renderYearView();
+          }
+          return;
+        }
+
+        var yearDensityBtn = e.target.closest('[data-year-density]');
+        if (yearDensityBtn) {
+          var pickedDensity = yearDensityBtn.getAttribute('data-year-density');
+          if (pickedDensity === 'compact' || pickedDensity === 'detailed') {
+            state.yearDensity = pickedDensity;
+            writeStorage(storage, 'yearDensity', pickedDensity);
+            renderYearView();
+          }
+          return;
+        }
+
+        var yearStepBtn = e.target.closest('[data-year-step]');
+        if (yearStepBtn) {
+          var stepDelta = parseInt(yearStepBtn.getAttribute('data-year-step'), 10);
+          if (!isNaN(stepDelta)) {
+            var nextYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, state.currentYear + stepDelta));
+            if (nextYear !== state.currentYear) {
+              setYearAndMonth(nextYear, state.currentMonth, true);
+            }
+          }
           return;
         }
 
@@ -5335,9 +5672,11 @@ window.addEventListener('DOMContentLoaded', function () {
             try {
               var imported = parseBackupPayload(String(reader.result || ''));
               state.myScale = imported.myScale;
+              state.yearPreviewScale = imported.myScale;
               state.compareScale = imported.compareScale;
               state.theme = imported.theme;
               state.showYearLetters = imported.showYearLetters;
+              state.yearDensity = imported.yearDensity;
               state.includeSpHortolandia = imported.includeSpHortolandia;
               state.customHolidays = imported.customHolidays;
               state.personalNotes = imported.personalNotes;

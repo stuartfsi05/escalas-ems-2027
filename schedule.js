@@ -24,33 +24,64 @@
 
   var SCALE_ORDER = ['A', 'B', 'C', 'D'];
 
+  var SCALES = {
+    A: {
+      id: 'A',
+      name: 'Escala A',
+      color: '#F09294',
+      colorLight: '#FDECEC',
+      colorDark: '#9F1239',
+      textOnColor: '#0F172A'
+    },
+    B: {
+      id: 'B',
+      name: 'Escala B',
+      color: '#92E6F7',
+      colorLight: '#E6FAFE',
+      colorDark: '#0E5A6D',
+      textOnColor: '#0F172A'
+    },
+    C: {
+      id: 'C',
+      name: 'Escala C',
+      color: '#D4AAFA',
+      colorLight: '#F6EEFE',
+      colorDark: '#6B21A8',
+      textOnColor: '#0F172A'
+    },
+    D: {
+      id: 'D',
+      name: 'Escala D',
+      color: '#2DC3FA',
+      colorLight: '#E0F6FE',
+      colorDark: '#075985',
+      textOnColor: '#0F172A'
+    }
+  };
+
   var SCALE_COLOR_SLOTS = [
-    { color: '#92E6F7', colorLight: '#E6FAFE', colorDark: '#0E5A6D', textOnColor: '#0F172A' },
-    { color: '#D4AAFA', colorLight: '#F6EEFE', colorDark: '#6B21A8', textOnColor: '#0F172A' },
-    { color: '#2DC3FA', colorLight: '#E0F6FE', colorDark: '#075985', textOnColor: '#0F172A' },
-    { color: '#F09294', colorLight: '#FDECEC', colorDark: '#9F1239', textOnColor: '#0F172A' }
+    SCALES.B,
+    SCALES.C,
+    SCALES.D,
+    SCALES.A
   ];
 
-  function getScalePalette(myScale) {
-    var baseIdx = SCALE_ORDER.indexOf(myScale);
-    if (baseIdx === -1) baseIdx = SCALE_ORDER.indexOf('B');
+  function getScalePalette() {
     var palette = {};
-    for (var offset = 0; offset < SCALE_ORDER.length; offset += 1) {
-      var scaleId = SCALE_ORDER[(baseIdx + offset) % SCALE_ORDER.length];
-      var slot = SCALE_COLOR_SLOTS[offset];
+    for (var i = 0; i < SCALE_ORDER.length; i += 1) {
+      var scaleId = SCALE_ORDER[i];
+      var src = SCALES[scaleId];
       palette[scaleId] = {
-        id: scaleId,
-        name: 'Escala ' + scaleId,
-        color: slot.color,
-        colorLight: slot.colorLight,
-        colorDark: slot.colorDark,
-        textOnColor: slot.textOnColor
+        id: src.id,
+        name: src.name,
+        color: src.color,
+        colorLight: src.colorLight,
+        colorDark: src.colorDark,
+        textOnColor: src.textOnColor
       };
     }
     return palette;
   }
-
-  var SCALES = getScalePalette('B');
 
   var MONTH_NAMES = [
     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',

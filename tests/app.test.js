@@ -65,6 +65,7 @@ test('createBackupPayload and parseBackupPayload round-trip and sanitize data sa
     compareScale: 'A',
     theme: 'dark',
     showYearLetters: false,
+    yearDensity: 'detailed',
     includeSpHortolandia: true,
     customHolidays: [
       { id: 'h1', dateKey: '2027-08-15', name: 'Aniversário da Planta' },
@@ -84,6 +85,7 @@ test('createBackupPayload and parseBackupPayload round-trip and sanitize data sa
   assert.equal(parsed.compareScale, 'A');
   assert.equal(parsed.theme, 'dark');
   assert.equal(parsed.showYearLetters, false);
+  assert.equal(parsed.yearDensity, 'detailed');
   assert.equal(parsed.includeSpHortolandia, true);
   assert.deepEqual(parsed.customHolidays, [
     { id: 'h1', dateKey: '2027-08-15', name: 'Aniversário da Planta' }
@@ -91,6 +93,13 @@ test('createBackupPayload and parseBackupPayload round-trip and sanitize data sa
   assert.deepEqual(parsed.personalNotes, {
     '2027-07-10': { tag: 'ferias', text: 'Praia' }
   });
+
+  const legacyFallback = App.parseBackupPayload(JSON.stringify({
+    app: 'escalas-ems',
+    version: 1,
+    data: { myScale: 'B', yearDensity: 'invalid-density' }
+  }));
+  assert.equal(legacyFallback.yearDensity, 'compact');
 
   assert.throws(() => App.parseBackupPayload('not-json'));
   assert.throws(() => App.parseBackupPayload(JSON.stringify({ app: 'other', data: {} })));

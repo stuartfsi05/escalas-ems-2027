@@ -7,7 +7,7 @@ Calendário interativo, didático e offline (PWA) para acompanhar as **4 escalas
 - **Semana de Domingo a Sábado**: grade mensal e visão anual sempre organizadas de **Dom** a **Sáb**.
 - **Filtro editável `"Minha Escala Atual"`**: padrão na **Escala B**, com edição rápida para **A, B, C ou D** salva no navegador (`localStorage`).
 - **3 modos de visualização**:
-  - **Minha Escala**: destaca folgas duplas (**Ter+Qua**, **Qua+Qui**, **Sáb+Dom**), folgas individuais (**Seg** ou **Sex**) e dias de trabalho (`1/4` a `4/4`), com paleta dinâmica (`#92E6F7` sempre na sua escala atual).
+  - **Minha Escala**: destaca folgas duplas (**Ter+Qua**, **Qua+Qui**, **Sáb+Dom**), folgas individuais (**Seg** ou **Sex**) e dias de trabalho (`1/4` a `4/4`), mudando a cor do app conforme a escala escolhida (**B = `#92E6F7`**, **A = `#F09294`**, **C = `#D4AAFA`**, **D = `#2DC3FA`**).
   - **Comparar**: compara sua escala com outra escala (`A`, `C` ou `D`) e destaca folgas em comum.
   - **Todas as Escalas**: exibe todas as escalas em cada dia, incluindo as duas escalas simultâneas às quartas-feiras.
 - **Cobertura multi-ano (2024–2035) e Feriados do Brasil**: todos os feriados nacionais e pontos facultativos em destaque visual, com opção de ativar feriados regionais de **SP / Hortolândia** (`19/05` e `09/07`) e cadastrar feriados personalizados (combinados mesmo em datas que já tenham feriados).

@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ems-escalas-v3';
+var CACHE_NAME = 'ems-escalas-v5';
 var CORE_ASSETS = [
   './',
   './index.html',

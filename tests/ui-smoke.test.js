@@ -25,7 +25,7 @@ test('PWA manifest, service worker, and PNG icons are valid', () => {
   assert.equal(icon512.readUInt32BE(20), 512);
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes('ems-escalas-v3'));
+  assert.ok(sw.includes('ems-escalas-v5'));
   assert.ok(sw.includes('SKIP_WAITING'));
   assert.ok(sw.includes('caches.open'));
 });
@@ -87,4 +87,15 @@ test('styles.css and icon.svg enforce accessibility, print color fidelity, and t
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
   assert.ok(css.includes('print-color-adjust: exact'));
+
+  for (const [scale, varName] of [['a', '--scale-a'], ['b', '--scale-b'], ['c', '--scale-c'], ['d', '--scale-d']]) {
+    const blockRegex = new RegExp(`html\\[data-my-scale="${scale}"\\]\\s*\\{[^}]*--my-accent:\\s*var\\(${varName}\\)`);
+    assert.ok(blockRegex.test(css), `styles.css must switch --my-accent to var(${varName}) for scale ${scale.toUpperCase()}`);
+  }
+
+  assert.ok(css.includes('.year-grid.is-compact'));
+  assert.ok(css.includes('repeat(3, minmax(0, 1fr))'));
+  assert.ok(css.includes('repeat(4, minmax(0, 1fr))'));
+  assert.ok(css.includes('.year-scale-btn'));
+  assert.ok(css.includes('.mini-day.is-mini-dimmed'));
 });

@@ -19,6 +19,7 @@
     viewFilter: 'ems_viewFilter',
     theme: 'ems_theme',
     showYearLetters: 'ems_showYearLetters',
+    yearDensity: 'ems_yearDensity',
     spHortolandia: 'ems_spHortolandia',
     customHolidays: 'ems_customHolidays',
     personalNotes: 'ems_personalNotes'
@@ -178,6 +179,7 @@
         compareScale: stateObj.compareScale,
         theme: stateObj.theme,
         showYearLetters: Boolean(stateObj.showYearLetters),
+        yearDensity: stateObj.yearDensity === 'detailed' ? 'detailed' : 'compact',
         includeSpHortolandia: Boolean(stateObj.includeSpHortolandia),
         customHolidays: sanitizeCustomHolidaysList(stateObj.customHolidays),
         personalNotes: sanitizePersonalNotesMap(stateObj.personalNotes)
@@ -202,6 +204,7 @@
       compareScale: compareScale,
       theme: theme,
       showYearLetters: d.showYearLetters !== false,
+      yearDensity: d.yearDensity === 'detailed' ? 'detailed' : 'compact',
       includeSpHortolandia: Boolean(d.includeSpHortolandia),
       customHolidays: sanitizeCustomHolidaysList(d.customHolidays),
       personalNotes: sanitizePersonalNotesMap(d.personalNotes)
@@ -261,6 +264,10 @@
     }
 
     var savedShowLetters = readMigratedStorage(storage, 'showYearLetters', 'true') !== 'false';
+    var savedYearDensity = readMigratedStorage(storage, 'yearDensity', 'compact');
+    if (savedYearDensity !== 'compact' && savedYearDensity !== 'detailed') {
+      savedYearDensity = 'compact';
+    }
     var savedSpHortolandia = readMigratedStorage(storage, 'spHortolandia', 'false') === 'true';
     var savedCustomHolidays = sanitizeCustomHolidaysList(
       safeJsonParse(readMigratedStorage(storage, 'customHolidays', '[]'), [])
@@ -275,6 +282,8 @@
       viewFilter: savedFilter,
       theme: getPreferredTheme(),
       showYearLetters: savedShowLetters,
+      yearDensity: savedYearDensity,
+      yearPreviewScale: savedScale,
       includeSpHortolandia: savedSpHortolandia,
       customHolidays: savedCustomHolidays,
       personalNotes: savedPersonalNotes,
@@ -1015,35 +1024,75 @@
 
     function renderYearView() {
       var activeScales = getActiveScales();
+      var activeYearScale = state.viewFilter === 'mine' ? state.yearPreviewScale : state.myScale;
       var yearStats = EMS.getYearStats(state.currentYear);
-      var myTotal = yearStats.totals[state.myScale];
+      var activeTotal = yearStats.totals[activeYearScale];
       var hOpts = getHolidayOptions();
       var allHolidays = EMS.getHolidaysForYear(state.currentYear, hOpts);
+      var isCompact = state.yearDensity === 'compact';
 
-      var titleText = 'Visão Anual ' + state.currentYear + ' • Escala ' + state.myScale;
+      els.yearGrid.classList.toggle('is-compact', isCompact);
+
+      var titleText = 'Visão Anual ' + state.currentYear + ' • Escala ' + activeYearScale;
       var subText = 'Semana sempre de Domingo a Sábado. ' + allHolidays.length + ' feriados/facultativos destacados com borda dourada.';
-      var countText = myTotal + ' folgas em ' + state.currentYear;
+      var countText = activeTotal + ' folgas em ' + state.currentYear;
 
       if (state.viewFilter === 'compare') {
         titleText = 'Visão Anual ' + state.currentYear + ' • ' + state.myScale + ' vs ' + state.compareScale;
         subText = 'Compare suas folgas (' + state.myScale + ') com a Escala ' + state.compareScale + ' em todo o ano.';
-        countText = state.myScale + ': ' + myTotal + ' • ' + state.compareScale + ': ' + yearStats.totals[state.compareScale];
+        countText = state.myScale + ': ' + activeTotal + ' • ' + state.compareScale + ': ' + yearStats.totals[state.compareScale];
       } else if (state.viewFilter === 'all') {
         titleText = 'Visão Anual ' + state.currentYear + ' • Todas as Escalas';
         subText = 'Quartas-feiras mostram as duas escalas divididas em diagonal; feriados têm borda dourada.';
         countText = 'Total geral: ' + yearStats.grandTotal + ' folgas';
       }
 
+      var yearOptionsHtml = '';
+      for (var yOpt = MIN_YEAR; yOpt <= MAX_YEAR; yOpt += 1) {
+        yearOptionsHtml += '<option value="' + yOpt + '"' + (yOpt === state.currentYear ? ' selected' : '') + '>' + yOpt + '</option>';
+      }
+
+      var scaleSwitcherHtml = '';
+      if (state.viewFilter === 'mine') {
+        scaleSwitcherHtml = '<div class="year-scale-switcher" role="group" aria-label="Selecionar escala na visão anual"><span class="year-scale-switcher-label">Escala:</span>';
+        for (var si = 0; si < EMS.SCALE_ORDER.length; si += 1) {
+          var scId = EMS.SCALE_ORDER[si];
+          var isSel = scId === activeYearScale;
+          var mineStar = scId === state.myScale ? ' ★' : '';
+          scaleSwitcherHtml +=
+            '<button type="button" class="year-scale-btn is-scale-' + scId + (isSel ? ' is-active' : '') + '"' +
+            ' data-year-scale="' + scId + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+              '<span class="year-scale-dot is-' + scId + '"></span>' +
+              'Escala ' + scId + mineStar +
+            '</button>';
+        }
+        scaleSwitcherHtml += '</div>';
+      }
+
+      var totalPillClass = 'mini-month-count' + (state.viewFilter === 'mine' ? ' is-scale-' + activeYearScale : '');
+
       els.yearHeaderCard.innerHTML =
-        '<div>' +
-          '<h2 style="margin:0 0 4px;font-size:1.1rem;">' + titleText + '</h2>' +
-          '<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">' + subText + '</p>' +
+        '<div class="year-header-top">' +
+          '<div class="year-header-text">' +
+            '<h2 style="margin:0 0 4px;font-size:1.1rem;">' + titleText + '</h2>' +
+            '<p style="margin:0;font-size:0.84rem;color:var(--text-muted);">' + subText + '</p>' +
+          '</div>' +
+          '<div class="year-nav-inline">' +
+            '<button type="button" class="nav-arrow-btn year-nav-btn" data-year-step="-1" aria-label="Ano anterior"' + (state.currentYear <= MIN_YEAR ? ' disabled' : '') + '>‹</button>' +
+            '<select id="yearViewSelect" class="year-select" aria-label="Selecionar ano na visão anual">' + yearOptionsHtml + '</select>' +
+            '<button type="button" class="nav-arrow-btn year-nav-btn" data-year-step="1" aria-label="Próximo ano"' + (state.currentYear >= MAX_YEAR ? ' disabled' : '') + '>›</button>' +
+          '</div>' +
         '</div>' +
+        scaleSwitcherHtml +
         '<div class="year-controls-row">' +
+          '<div class="year-density-group" role="group" aria-label="Modo da visão anual">' +
+            '<button type="button" class="year-density-btn' + (isCompact ? ' is-active' : '') + '" data-year-density="compact" aria-pressed="' + (isCompact ? 'true' : 'false') + '">Ano completo</button>' +
+            '<button type="button" class="year-density-btn' + (!isCompact ? ' is-active' : '') + '" data-year-density="detailed" aria-pressed="' + (!isCompact ? 'true' : 'false') + '">Detalhado</button>' +
+          '</div>' +
           '<button type="button" id="toggleYearLettersBtn" class="toggle-pill-btn' + (state.showYearLetters ? ' is-on' : '') + '" aria-pressed="' + (state.showYearLetters ? 'true' : 'false') + '">' +
             (state.showYearLetters ? '✓ Letras visíveis' : 'Mostrar letras') +
           '</button>' +
-          '<span class="mini-month-count" style="font-size:0.84rem;padding:6px 12px;">' + countText + '</span>' +
+          '<span class="' + totalPillClass + '" style="font-size:0.84rem;padding:6px 12px;">' + countText + '</span>' +
         '</div>';
 
       var gridHtml = '';
@@ -1051,10 +1100,15 @@
         var daysInMonth = new Date(Date.UTC(state.currentYear, m + 1, 0)).getUTCDate();
         var firstDow = EMS.fromEpochDay(EMS.toEpochDay(state.currentYear, m, 1)).dow;
         var countLabel = state.viewFilter === 'mine'
-          ? yearStats.months[m].counts[state.myScale] + ' folgas'
+          ? yearStats.months[m].counts[activeYearScale] + ' folgas'
           : (state.viewFilter === 'compare'
             ? state.myScale + ': ' + yearStats.months[m].counts[state.myScale] + ' | ' + state.compareScale + ': ' + yearStats.months[m].counts[state.compareScale]
             : yearStats.months[m].total + ' folgas');
+        var shortCountLabel = state.viewFilter === 'mine'
+          ? String(yearStats.months[m].counts[activeYearScale])
+          : (state.viewFilter === 'compare'
+            ? yearStats.months[m].counts[state.myScale] + '|' + yearStats.months[m].counts[state.compareScale]
+            : String(yearStats.months[m].total));
         var monthHolidays = EMS.getHolidaysForMonth(state.currentYear, m, hOpts);
 
         var daysHtml = '';
@@ -1070,10 +1124,10 @@
           var letterHtml = '';
 
           if (state.viewFilter === 'mine') {
-            if (off.indexOf(state.myScale) !== -1) {
-              cls.push('is-mine-off');
+            if (off.indexOf(activeYearScale) !== -1) {
+              cls.push('is-all-' + activeYearScale);
               if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + state.myScale + '</span>';
+                letterHtml = '<span class="mini-day-letter">' + activeYearScale + '</span>';
               }
             }
           } else if (state.viewFilter === 'compare') {
@@ -1099,18 +1153,38 @@
               }
             }
           } else {
-            if (off.length === 1) {
-              cls.push('is-all-' + off[0]);
-              if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + off[0] + '</span>';
+            var focused = state.focusedScaleInAll;
+            if (focused !== null) {
+              if (off.indexOf(focused) !== -1) {
+                cls.push('is-all-' + focused);
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + focused + '</span>';
+                }
+              } else {
+                if (off.length === 1) {
+                  cls.push('is-all-' + off[0]);
+                } else if (off.length === 2) {
+                  cls.push('is-all-split');
+                  var dc1 = activeScales[off[0]].color;
+                  var dc2 = activeScales[off[1]].color;
+                  styleAttr = ' style="background:linear-gradient(135deg,' + dc1 + ' 50%,' + dc2 + ' 50%);"';
+                }
+                cls.push('is-mini-dimmed');
               }
-            } else if (off.length === 2) {
-              cls.push('is-all-split');
-              var c1 = activeScales[off[0]].color;
-              var c2 = activeScales[off[1]].color;
-              styleAttr = ' style="background:linear-gradient(135deg,' + c1 + ' 50%,' + c2 + ' 50%);"';
-              if (state.showYearLetters) {
-                letterHtml = '<span class="mini-day-letter">' + off[0] + off[1] + '</span>';
+            } else {
+              if (off.length === 1) {
+                cls.push('is-all-' + off[0]);
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + off[0] + '</span>';
+                }
+              } else if (off.length === 2) {
+                cls.push('is-all-split');
+                var c1 = activeScales[off[0]].color;
+                var c2 = activeScales[off[1]].color;
+                styleAttr = ' style="background:linear-gradient(135deg,' + c1 + ' 50%,' + c2 + ' 50%);"';
+                if (state.showYearLetters) {
+                  letterHtml = '<span class="mini-day-letter">' + off[0] + off[1] + '</span>';
+                }
               }
             }
           }
@@ -1143,11 +1217,13 @@
           miniHolidaysHtml += '</div>';
         }
 
+        var monthCountClass = 'mini-month-count' + (state.viewFilter === 'mine' ? ' is-scale-' + activeYearScale : '');
+
         gridHtml +=
           '<button type="button" class="mini-month-card" data-open-month="' + m + '">' +
             '<div class="mini-month-head">' +
-              '<span class="mini-month-name">' + EMS.MONTH_NAMES[m] + '</span>' +
-              '<span class="mini-month-count">' + countLabel + '</span>' +
+              '<span class="mini-month-name"><span class="mm-full">' + EMS.MONTH_NAMES[m] + '</span><span class="mm-short">' + EMS.MONTH_SHORT[m] + '</span></span>' +
+              '<span class="' + monthCountClass + '"><span class="mc-full">' + countLabel + '</span><span class="mc-short">' + shortCountLabel + '</span></span>' +
             '</div>' +
             '<div class="mini-weekdays">' +
               '<span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>' +
@@ -1569,6 +1645,7 @@
     function setMyScale(newScale) {
       if (EMS.SCALE_ORDER.indexOf(newScale) === -1) return;
       state.myScale = newScale;
+      state.yearPreviewScale = newScale;
       writeStorage(storage, 'myScale', newScale);
       if (state.compareScale === newScale) {
         state.compareScale = pickOtherScale(newScale);
@@ -1666,6 +1743,7 @@
       writeStorage(storage, 'compareScale', state.compareScale);
       writeStorage(storage, 'theme', state.theme);
       writeStorage(storage, 'showYearLetters', String(state.showYearLetters));
+      writeStorage(storage, 'yearDensity', state.yearDensity);
       writeStorage(storage, 'spHortolandia', String(state.includeSpHortolandia));
       writeStorage(storage, 'customHolidays', JSON.stringify(state.customHolidays));
       writeStorage(storage, 'personalNotes', JSON.stringify(state.personalNotes));
@@ -1727,6 +1805,9 @@
         state.focusedScaleInAll = state.focusedScaleInAll === sc ? null : sc;
         renderLegend();
         renderCalendarGrid();
+        if (state.activeView === 'year') {
+          renderYearView();
+        }
       });
 
       els.yearSelect.addEventListener('change', function () {
@@ -1736,11 +1817,53 @@
         }
       });
 
+      els.yearHeaderCard.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'yearViewSelect') {
+          var pickedYear = parseInt(e.target.value, 10);
+          if (!isNaN(pickedYear)) {
+            setYearAndMonth(pickedYear, state.currentMonth, true);
+          }
+        }
+      });
+
       doc.addEventListener('click', function (e) {
         if (e.target && e.target.id === 'toggleYearLettersBtn') {
           state.showYearLetters = !state.showYearLetters;
           writeStorage(storage, 'showYearLetters', String(state.showYearLetters));
           renderYearView();
+          return;
+        }
+
+        var yearScaleBtn = e.target.closest('[data-year-scale]');
+        if (yearScaleBtn) {
+          var pickedScale = yearScaleBtn.getAttribute('data-year-scale');
+          if (EMS.SCALE_ORDER.indexOf(pickedScale) !== -1) {
+            state.yearPreviewScale = pickedScale;
+            renderYearView();
+          }
+          return;
+        }
+
+        var yearDensityBtn = e.target.closest('[data-year-density]');
+        if (yearDensityBtn) {
+          var pickedDensity = yearDensityBtn.getAttribute('data-year-density');
+          if (pickedDensity === 'compact' || pickedDensity === 'detailed') {
+            state.yearDensity = pickedDensity;
+            writeStorage(storage, 'yearDensity', pickedDensity);
+            renderYearView();
+          }
+          return;
+        }
+
+        var yearStepBtn = e.target.closest('[data-year-step]');
+        if (yearStepBtn) {
+          var stepDelta = parseInt(yearStepBtn.getAttribute('data-year-step'), 10);
+          if (!isNaN(stepDelta)) {
+            var nextYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, state.currentYear + stepDelta));
+            if (nextYear !== state.currentYear) {
+              setYearAndMonth(nextYear, state.currentMonth, true);
+            }
+          }
           return;
         }
 
@@ -1935,9 +2058,11 @@
             try {
               var imported = parseBackupPayload(String(reader.result || ''));
               state.myScale = imported.myScale;
+              state.yearPreviewScale = imported.myScale;
               state.compareScale = imported.compareScale;
               state.theme = imported.theme;
               state.showYearLetters = imported.showYearLetters;
+              state.yearDensity = imported.yearDensity;
               state.includeSpHortolandia = imported.includeSpHortolandia;
               state.customHolidays = imported.customHolidays;
               state.personalNotes = imported.personalNotes;
